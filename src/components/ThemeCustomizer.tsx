@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 
 export interface ThemeConfig {
-  accentColor: 'emerald' | 'cyan' | 'indigo' | 'violet' | 'amber';
+  accentColor: 'violet' | 'cyan' | 'indigo' | 'emerald' | 'amber';
   glowIntensity: 'subtle' | 'balanced' | 'intense';
   compactMode: boolean;
   meshSpeed: 'calm' | 'normal' | 'dynamic';
@@ -17,49 +17,49 @@ interface ThemeCustomizerProps {
   onClose: () => void;
   isDarkTheme: boolean;
   onToggleTheme: () => void;
-  activeAccent: 'emerald' | 'cyan' | 'indigo' | 'violet' | 'amber';
-  onChangeAccent: (accent: 'emerald' | 'cyan' | 'indigo' | 'violet' | 'amber') => void;
+  activeAccent: 'violet' | 'cyan' | 'indigo' | 'emerald' | 'amber';
+  onChangeAccent: (accent: 'violet' | 'cyan' | 'indigo' | 'emerald' | 'amber') => void;
 }
 
 export const ACCENT_PRESETS = [
   {
-    id: 'emerald' as const,
-    name: 'Emerald Core',
-    label: 'Terminal & Production',
-    primary: '#10B981',
-    secondary: '#059669',
-    badgeClass: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
-  },
-  {
-    id: 'cyan' as const,
-    name: 'Electric Cyan',
-    label: 'Cloud & High-Throughput',
-    primary: '#06B6D4',
-    secondary: '#0891B2',
-    badgeClass: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30'
+    id: 'violet' as const,
+    name: 'Midnight Violet',
+    label: 'Signature Electric Theme',
+    primary: '#8B5CF6',
+    secondary: '#3B82F6',
+    badgeClass: 'bg-violet-500/15 text-violet-400 border-violet-500/30'
   },
   {
     id: 'indigo' as const,
     name: 'Deep Indigo',
     label: 'Systems & Microservices',
     primary: '#6366F1',
-    secondary: '#4F46E5',
+    secondary: '#8B5CF6',
     badgeClass: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30'
   },
   {
-    id: 'violet' as const,
-    name: 'Royal Violet',
-    label: 'Next-Gen Architecture',
-    primary: '#8B5CF6',
-    secondary: '#7C3AED',
-    badgeClass: 'bg-violet-500/15 text-violet-400 border-violet-500/30'
+    id: 'cyan' as const,
+    name: 'Electric Blue',
+    label: 'Cloud & High-Throughput',
+    primary: '#38BDF8',
+    secondary: '#6366F1',
+    badgeClass: 'bg-sky-500/15 text-sky-400 border-sky-500/30'
+  },
+  {
+    id: 'emerald' as const,
+    name: 'Emerald Core',
+    label: 'Terminal & Production',
+    primary: '#10B981',
+    secondary: '#3B82F6',
+    badgeClass: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
   },
   {
     id: 'amber' as const,
     name: 'Warm Amber',
     label: 'Telemetry & Precision',
     primary: '#F59E0B',
-    secondary: '#D97706',
+    secondary: '#8B5CF6',
     badgeClass: 'bg-amber-500/15 text-amber-400 border-amber-500/30'
   }
 ];
@@ -189,10 +189,10 @@ export const ThemeCustomizer: React.FC<ThemeCustomizerProps> = ({
               </div>
             </div>
 
-            {/* Quick Preview Badge */}
+            {/* Quick Preview Status */}
             <div className="p-3.5 rounded-2xl bg-[var(--paper-3)] border border-[var(--line)] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[var(--signal)] animate-pulse" />
+                <Sparkles size={14} className="text-[var(--signal)]" />
                 <span className="text-xs font-mono font-medium text-[var(--ink)]">
                   Live Ambiance Active
                 </span>

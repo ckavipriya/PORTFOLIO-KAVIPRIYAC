@@ -12,13 +12,17 @@ interface Particle {
   hue: number;
 }
 
-export const AmbientParticles: React.FC<{ className?: string; count?: number }> = ({ 
-  className = "", 
-  count = 38 
+export const AmbientParticles: React.FC<{ className?: string; count?: number }> = ({
+  className = '',
+  count = 42
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -39,39 +43,37 @@ export const AmbientParticles: React.FC<{ className?: string; count?: number }> 
 
     const particles: Particle[] = [];
     for (let i = 0; i < count; i++) {
-      const maxOp = 0.15 + Math.random() * 0.35;
+      const maxOp = 0.14 + Math.random() * 0.34;
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        size: 1 + Math.random() * 2.2,
-        speedX: (Math.random() - 0.5) * 0.35,
-        speedY: -0.15 - Math.random() * 0.3,
+        size: 0.9 + Math.random() * 2.0,
+        speedX: (Math.random() - 0.5) * 0.28,
+        speedY: -0.12 - Math.random() * 0.25,
         opacity: Math.random() * maxOp,
         maxOpacity: maxOp,
-        pulseSpeed: 0.005 + Math.random() * 0.01,
-        hue: Math.random() > 0.4 ? 160 : 210 // emerald or cyan/steel
+        pulseSpeed: 0.004 + Math.random() * 0.008,
+        hue: Math.random() > 0.45 ? 255 : 215 // electric violet or electric blue
       });
     }
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Render subtle gradient light ambient pool in the center/top
       const gradient = ctx.createRadialGradient(
-        width * 0.5,
-        height * 0.4,
-        50,
-        width * 0.5,
-        height * 0.4,
-        Math.max(width, height) * 0.6
+        width * 0.68,
+        height * 0.35,
+        40,
+        width * 0.68,
+        height * 0.35,
+        Math.max(width, height) * 0.65
       );
-      gradient.addColorStop(0, 'rgba(16, 185, 129, 0.04)');
-      gradient.addColorStop(0.5, 'rgba(14, 165, 233, 0.02)');
+      gradient.addColorStop(0, 'rgba(139, 92, 246, 0.06)');
+      gradient.addColorStop(0.5, 'rgba(59, 130, 246, 0.035)');
       gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, width, height);
 
-      // Render particles
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
 
@@ -79,7 +81,7 @@ export const AmbientParticles: React.FC<{ className?: string; count?: number }> 
         p.y += p.speedY;
         p.opacity += p.pulseSpeed;
 
-        if (p.opacity > p.maxOpacity || p.opacity < 0.05) {
+        if (p.opacity > p.maxOpacity || p.opacity < 0.04) {
           p.pulseSpeed = -p.pulseSpeed;
         }
 
@@ -92,13 +94,12 @@ export const AmbientParticles: React.FC<{ className?: string; count?: number }> 
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${p.hue}, 70%, 65%, ${p.opacity})`;
+        ctx.fillStyle = `hsla(${p.hue}, 88%, 72%, ${p.opacity})`;
         ctx.fill();
 
-        // Subtle soft halo
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size * 2.5, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${p.hue}, 80%, 60%, ${p.opacity * 0.18})`;
+        ctx.arc(p.x, p.y, p.size * 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${p.hue}, 85%, 65%, ${p.opacity * 0.16})`;
         ctx.fill();
       }
 
@@ -114,8 +115,8 @@ export const AmbientParticles: React.FC<{ className?: string; count?: number }> 
   }, [count]);
 
   return (
-    <canvas 
-      ref={canvasRef} 
+    <canvas
+      ref={canvasRef}
       className={`fixed inset-0 pointer-events-none z-0 ${className}`}
       aria-hidden="true"
     />

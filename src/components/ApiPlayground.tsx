@@ -216,7 +216,6 @@ export const ApiPlayground: React.FC = () => {
           <div>
             <div className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--signal)] flex items-center gap-1.5">
               <span>Interactive REST API Sandbox</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             </div>
             <div className="text-xs text-[var(--slate)] font-sans">
               Test live Node.js, Express & SQL endpoints engineered by Kavipriya
@@ -266,8 +265,8 @@ export const ApiPlayground: React.FC = () => {
               }`}
             >
               <div className="flex items-center justify-between mb-1.5">
-                <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${
-                  endpoint.method === 'GET' ? 'bg-blue-500/15 text-blue-600 dark:text-blue-400' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                <span className={`text-[10px] font-mono font-bold ${
+                  endpoint.method === 'GET' ? 'text-blue-500 dark:text-blue-400' : 'text-violet-500 dark:text-violet-400'
                 }`}>
                   {endpoint.method}
                 </span>
@@ -287,7 +286,7 @@ export const ApiPlayground: React.FC = () => {
           <span className={`px-2.5 py-1 rounded-md font-bold text-[11px] ${
             activeEndpoint.method === 'GET' 
               ? 'bg-blue-600 text-white' 
-              : 'bg-emerald-600 text-white'
+              : 'bg-violet-600 text-white'
           }`}>
             {activeEndpoint.method}
           </span>

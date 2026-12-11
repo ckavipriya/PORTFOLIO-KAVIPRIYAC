@@ -151,33 +151,28 @@ export const LeetCodeShowcase: React.FC = () => {
   return (
     <div className="rounded-2xl bg-[var(--paper-2)] border border-[var(--line)] shadow-sm overflow-hidden text-left">
       {/* Top Banner with Solved Metrics */}
-      <div className="p-5 bg-[var(--paper-3)] border-b border-[var(--line)] flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-5 sm:p-6 bg-[var(--paper-3)] border-b border-[var(--line)] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0">
             <Code2 size={20} />
           </div>
           <div>
-            <div className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-2">
-              <span>LeetCode Algorithmic Problem Solving</span>
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <div className="text-xs font-mono font-medium text-blue-500 dark:text-blue-400">
+              LeetCode Algorithmic Problem Solving
             </div>
-            <div className="text-base font-bold text-[var(--ink)] font-sans mt-0.5">
-              150+ Verified Solutions in Java & Object-Oriented Principles
+            <div className="text-base font-bold text-[var(--ink)] font-display mt-0.5">
+              150+ Verified Solutions in Java &amp; Object-Oriented Principles
             </div>
           </div>
         </div>
 
-        {/* Breakdown Badges */}
-        <div className="flex items-center gap-2.5 flex-wrap font-mono text-xs">
-          <div className="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-semibold">
-            Easy: 85+
-          </div>
-          <div className="px-3 py-1 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 font-semibold">
-            Medium: 55+
-          </div>
-          <div className="px-3 py-1 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 font-semibold">
-            Hard: 12+
-          </div>
+        {/* Clean Unboxed Breakdown */}
+        <div className="flex items-center gap-3 font-mono text-xs text-[var(--slate)] tabular-nums">
+          <span>Easy: <strong className="text-[var(--ink)]">85+</strong></span>
+          <span aria-hidden="true">·</span>
+          <span>Medium: <strong className="text-[var(--ink)]">55+</strong></span>
+          <span aria-hidden="true">·</span>
+          <span>Hard: <strong className="text-[var(--ink)]">12+</strong></span>
         </div>
       </div>
 

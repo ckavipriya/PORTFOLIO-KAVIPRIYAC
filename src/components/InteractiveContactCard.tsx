@@ -39,31 +39,27 @@ export const InteractiveContactCard: React.FC<InteractiveContactCardProps> = ({
   };
 
   return (
-    <div className="rounded-3xl bg-[var(--paper-2)] border border-[var(--line)] shadow-lg overflow-hidden text-left">
+    <div className="rounded-2xl bg-[var(--paper-3)]/45 border border-[var(--line)] overflow-hidden text-left">
       {/* Top Banner */}
-      <div className="p-6 sm:p-7 bg-[var(--paper-3)] border-b border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-5 sm:p-6 bg-[var(--paper-3)]/85 border-b border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--signal-dim)] text-[var(--signal)] text-xs font-mono font-bold mb-2">
-            <Sparkles size={13} />
-            <span>Direct Recruiter Inquiry Composer</span>
+          <div className="text-[11px] font-mono font-medium text-blue-500 dark:text-blue-400 mb-1">
+            Direct Recruiter Inquiry Composer
           </div>
-          <h3 className="text-xl sm:text-2xl font-bold text-[var(--ink)] font-sans tracking-tight">
+          <h3 className="text-lg sm:text-xl font-bold text-[var(--ink)] font-display tracking-tight">
             Schedule an Interview or Technical Discussion
           </h3>
-          <p className="text-xs sm:text-sm text-[var(--slate)] font-sans mt-1">
+          <p className="text-xs text-[var(--slate)] font-sans mt-1">
             Generate a pre-filled direct email or copy message for LinkedIn InMail
           </p>
         </div>
 
-        <div className="flex items-center gap-2 self-start sm:self-center">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
-            Actively Interviewing
-          </span>
+        <div className="text-[11px] font-mono text-violet-500 dark:text-violet-300 font-semibold self-start sm:self-center whitespace-nowrap shrink-0">
+          Actively Interviewing
         </div>
       </div>
 
-      <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="p-5 sm:p-6 space-y-6">
         {/* Left Column: Interactive Form */}
         <div className="lg:col-span-7 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

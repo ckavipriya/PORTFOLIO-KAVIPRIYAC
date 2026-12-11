@@ -15,6 +15,11 @@ export interface Project {
   techStack: string[];
   githubUrl: string;
   liveUrl?: string;
+  imageUrl?: string;
+  galleryImages?: {
+    src: string;
+    caption: string;
+  }[];
   badge: string;
   overview: string;
   highlights: string[];

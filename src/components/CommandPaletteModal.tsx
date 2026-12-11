@@ -154,13 +154,25 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
     {
       id: 'nav-achieve',
       category: 'Navigation',
-      title: 'Achievements & LeetCode Milestones',
-      subtitle: '150+ LeetCode algorithmic solutions, Trailhead 20k+ points',
+      title: 'Achievements & Milestones',
+      subtitle: '150+ LeetCode solutions, Salesforce Trailhead 39,000+ points (104 badges)',
       icon: <Award size={16} className="text-rose-500" />,
       shortcut: '6',
       action: () => {
         onClose();
         onNavigateSection('achievements');
+      }
+    },
+    {
+      id: 'nav-certs',
+      category: 'Navigation',
+      title: 'Certifications Page',
+      subtitle: 'NPTEL Java, AWS Cloud Foundations, SAP ABAP Cloud, Salesforce & Prompt Engineering',
+      icon: <Award size={16} className="text-violet-500" />,
+      shortcut: '7',
+      action: () => {
+        onClose();
+        onNavigateSection('certifications');
       }
     },
     // External Profiles

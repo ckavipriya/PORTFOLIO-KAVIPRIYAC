@@ -1,4 +1,5 @@
 import { Project, Internship, EducationItem, CertificationItem, SkillCategory, SoftSkill } from '../types';
+import luxestayImg from '../assets/images/project_luxestay_1796916131994.jpg';
 
 export const personalInfo = {
   name: "Kavipriya Chakkaravarthi",
@@ -18,13 +19,13 @@ export const personalInfo = {
   department: "Computer & Communication Engineering (B.E.)",
   graduationYear: "Final Year",
   status: "Available for Full-Time Roles & Internships",
-  avatarUrl: "/profile-photo.jpg",
-  bio: "Final-year Computer & Communication Engineering student at VSB Engineering College (CGPA: 7.5). Dedicated full-stack software developer with hands-on expertise in Node.js and Express.js RESTful API engineering, SQL/MySQL database systems, and React.js web applications. Core competencies in Object-Oriented Programming (Java/C). Proven industry experience through software development internships at Infosys (WasteZero smart recycling platform) and Next Logic Software Co., backed by 150+ LeetCode algorithmic solutions, NPTEL Java certification, and AWS Skill Builder credentials."
+  avatarUrl: "/assets/aistudio/Kavipriya_Portrait_Clean.png",
+  bio: "Final-year Computer & Communication Engineering student at VSB Engineering College (CGPA: 7.5). Dedicated full-stack software developer with hands-on expertise in Node.js and Express.js RESTful API engineering, SQL/MySQL database systems, and React.js web applications. Core competencies in Object-Oriented Programming (Java/C). Proven industry experience through software development internships at Infosys (WasteZero smart recycling platform) and Next Logic Software Co., backed by 150+ LeetCode algorithmic solutions, 39,000+ Salesforce Trailhead points (104 badges), NPTEL Java certification, and AWS Cloud Foundations."
 };
 
 export const heroStats = [
   { label: "LeetCode Solved", value: "150+", subtext: "Algorithms & Java OOP" },
-  { label: "Trailhead Points", value: "20k+", subtext: "Java & Cloud Concepts" },
+  { label: "Trailhead Points", value: "39k+", subtext: "104 Badges · Cloud & Apex" },
   { label: "Industry Internships", value: "2", subtext: "Infosys 6.0 & Next Logic" },
   { label: "Degree CGPA", value: "7.5", subtext: "B.E. Computer & Comm. Engg." }
 ];
@@ -70,7 +71,8 @@ export const skillCategories: SkillCategory[] = [
     category: "databases",
     skills: [
       { name: "SQL", level: "Advanced (Core Strength)", description: "Relational data modeling, schema normalization (1NF to 3NF), composite indexing, primary/foreign key constraints, transactional ACID properties" },
-      { name: "MY SQL", level: "Proficient", description: "High-performance querying, INNER/LEFT JOINs, aggregation pipelines, connection pooling, query optimization via EXPLAIN plans" }
+      { name: "MY SQL", level: "Proficient", description: "High-performance querying, INNER/LEFT JOINs, aggregation pipelines, connection pooling, query optimization via EXPLAIN plans" },
+      { name: "MongoDB", level: "Proficient", description: "NoSQL document schema design, persistent collection indexing, aggregation queries, and API documentation storage" }
     ]
   },
   {
@@ -136,6 +138,17 @@ export const projects: Project[] = [
     techStack: ["React.js", "Node.js", "Express.js", "SQL", "JWT"],
     githubUrl: "https://github.com/ckavipriya/WasteZero",
     liveUrl: "https://wastezero-brb7.onrender.com",
+    imageUrl: "/assets/aistudio/image_52844428.png",
+    galleryImages: [
+      {
+        src: "/assets/aistudio/image_52844428.png",
+        caption: "Circular Impact Hub & Eco Dashboard"
+      },
+      {
+        src: "/assets/aistudio/image_e59c1f6a.png",
+        caption: "Role-Based Sign-In & Recycling Network"
+      }
+    ],
     overview: "Developed a comprehensive full-stack smart waste management platform with a Node.js and Express.js REST backend, React.js frontend, and SQL database for waste reporting, collection scheduling, dynamic fleet routing, and real-time status tracking across municipal zones.",
     metrics: [
       {
@@ -193,25 +206,37 @@ export const projects: Project[] = [
     id: "api-doc-agent",
     title: "API Documentation Agent",
     subtitle: "AI-Powered Documentation & Query Application",
-    role: "Backend & AI Architect",
+    role: "Full-Stack & Java API Architect",
     date: "Personal Engineering Project",
     badge: "AI Developer Tool",
-    techStack: ["React.js", "Node.js", "Express.js", "SQL", "JWT"],
+    techStack: ["Java", "React.js", "MongoDB", "JWT"],
     githubUrl: "https://github.com/ckavipriya/Api-Documentation_Agent",
-    overview: "Engineered an AI-powered web application with a Node.js and Express.js REST backend, React.js frontend, and SQL database for automatically generating, managing, and interactively querying complex API documentation, slashing developer onboarding friction.",
+    liveUrl: "https://api-documentation-agent-t135.onrender.com/",
+    imageUrl: "/assets/aistudio/image_2467cdd6.png",
+    galleryImages: [
+      {
+        src: "/assets/aistudio/image_2467cdd6.png",
+        caption: "NexusDocs Repository Dashboard & AST Pipeline"
+      },
+      {
+        src: "/assets/aistudio/image_c2cfd314.png",
+        caption: "DocAgent AI Role-Based JWT Sign-In Portal"
+      }
+    ],
+    overview: "Developed an AI-powered web application for generating, managing, and querying API documentation with Java REST APIs, a responsive React.js interface, JWT-based authentication, and MongoDB persistence.",
     metrics: [
       {
         value: "30% Faster",
         label: "Response Time",
-        detail: "In-memory query caching and asynchronous Node.js Express REST handling reduced query resolution time",
+        detail: "In-memory query caching and Java REST endpoint optimization reduced query resolution time",
         trend: "Sub-90ms P95 Time",
         type: "speed"
       },
       {
         value: "10k+",
         label: "Concurrent Requests",
-        detail: "Scales cleanly across 10,000+ simultaneous developer documentation lookups and schema validations",
-        trend: "Scalable Architecture",
+        detail: "Scales cleanly across simultaneous developer documentation lookups and schema validations",
+        trend: "Scalable Java Backend",
         type: "scale"
       },
       {
@@ -237,18 +262,17 @@ export const projects: Project[] = [
       loadTool: "Artillery & Postman Runner"
     },
     highlights: [
-      "Developed an AI-powered web application for generating, managing, and querying API documentation, enabling natural-language query resolution for developers.",
-      "Developed and integrated REST APIs using Node.js and Express.js to support real-time API documentation ingestion, schema parsing, and interactive AI-powered endpoint queries.",
-      "Implemented JWT-based authentication and authorization for secure user access, API token management, and private endpoint documentation vaults.",
-      "Integrated a structured SQL database for persistent storage of user profiles, versioned API schemas, endpoints, and interactive query histories.",
-      "Designed and developed a responsive React.js interface featuring live interactive markdown viewers, payload test consoles, and real-time search filtering.",
-      "Architected index-optimized SQL relational schema storage and dynamic search filtering, minimizing query latency for complex multi-endpoint API schemas."
+      "Developed an AI-powered web application for generating, managing, and querying API documentation.",
+      "Developed and integrated REST APIs using Java to support API documentation and real-time AI-powered API queries.",
+      "Implemented JWT-based authentication and authorization for secure user access and API endpoints.",
+      "Integrated MongoDB for persistent storage of user data and API documentation.",
+      "Designed and developed a responsive React.js interface for API documentation management and AI query interaction."
     ],
     architectureFlow: [
-      { step: "User Interface", description: "React.js frontend providing an interactive documentation explorer, live API testbed, and conversational query console." },
-      { step: "Token Security", description: "JWT-based session authentication guarding protected API specifications and private project repositories." },
-      { step: "API & Express Controller", description: "Node.js and Express.js backend dispatching API spec parsing, query ingestion, and structured response formatting." },
-      { step: "SQL Relational Persistence", description: "SQL database saving normalized API schema trees, markdown documentation, and developer query histories." }
+      { step: "React.js Interface", description: "Responsive React.js frontend providing API documentation management, AST pipeline views, and AI query interaction." },
+      { step: "JWT Security Layer", description: "JWT-based authentication and role-based authorization protecting user workspaces and API endpoints." },
+      { step: "Java REST APIs", description: "REST APIs built with Java supporting codebase ingestion, OpenAPI generation, and real-time AI-powered API queries." },
+      { step: "MongoDB Persistence", description: "MongoDB document storage maintaining user data, versioned API documentation, and query histories." }
     ]
   },
   {
@@ -260,6 +284,7 @@ export const projects: Project[] = [
     badge: "SPA, Authentication & CRUD",
     techStack: ["React.js", "Redux", "Single Page Auth", "Hotel & Room CRUD", "Leaflet", "LocalStorage"],
     githubUrl: "https://github.com/ckavipriya/LuxeStay-HotelManagement-",
+    imageUrl: luxestayImg,
     overview: "Architected a responsive Single Page Application (SPA) for hotel discovery and booking featuring client-side single page authentication, full CRUD operations for hotel listings & room management, interactive Leaflet OpenStreetMap location mapping, multi-attribute filtering, and LocalStorage digital receipt persistence.",
     metrics: [
       {
@@ -310,66 +335,6 @@ export const projects: Project[] = [
       { step: "Authentication & Auth", description: "Client-side single page authentication state maintaining user sessions and protected route guards." },
       { step: "CRUD Engine", description: "Full Create, Read, Update, Delete operations managing hotel inventory, rooms, and user bookings." },
       { step: "Leaflet & Storage", description: "Interactive Leaflet OpenStreetMap location mapping and persistent LocalStorage receipt generation." }
-    ]
-  },
-  {
-    id: "omnifood-ai",
-    title: "OmniFood AI - Smart Meal Platform",
-    subtitle: "AI-Powered Personalized Nutrition & Automated Dietary Planning System",
-    role: "AI & Full-Stack Web Developer",
-    date: "Featured AI Project",
-    badge: "AI Nutrition Platform",
-    techStack: ["React.js", "AI Recommendation Engine", "JavaScript (ES6+)", "Tailwind CSS", "LocalStorage"],
-    githubUrl: "https://github.com/ckavipriya/OmniFood-AI",
-    overview: "Architected an AI-driven smart meal subscription and personalized nutrition platform featuring automated calorie calculation, macro-nutrient balancing, AI recipe curation, custom diet planning, and real-time meal scheduling.",
-    metrics: [
-      {
-        value: "45% Faster",
-        label: "AI Recipe Curation",
-        detail: "Real-time macro optimization algorithm generates custom dietary meal plans in under 60ms",
-        trend: "AI Recommendation Logic",
-        type: "speed"
-      },
-      {
-        value: "100%",
-        label: "Macro Precision",
-        detail: "Precision caloric split tracking across protein, carbs, healthy fats, and micronutrient quotas",
-        trend: "Nutritional Balance",
-        type: "reliability"
-      },
-      {
-        value: "3,500+",
-        label: "AI Recipes Generated",
-        detail: "Expansive dynamic recipe repository categorized by Keto, Vegan, Paleo, High-Protein, and Mediterranean diets",
-        trend: "Smart AI Catalog",
-        type: "scale"
-      },
-      {
-        value: "99.8%",
-        label: "Macro Accuracy",
-        detail: "Precision calorie and nutrient calculation tailored to individual fitness and dietary goals",
-        trend: "AI Nutrition Engine",
-        type: "efficiency"
-      }
-    ],
-    benchmarkStats: {
-      p50Latency: "12ms",
-      p95Latency: "38ms",
-      throughput: "3,100 ops/sec",
-      errorRate: "0.00%",
-      loadTool: "Lighthouse & React DevTools"
-    },
-    highlights: [
-      "Built an AI meal recommendation engine that analyzes user dietary requirements (Keto, Vegan, High-Protein, Paleo, Low-Carb) and computes exact daily caloric and macronutrient goals.",
-      "Developed an interactive Single Page Application (SPA) in React.js featuring real-time meal customization, dynamic search filtering, and automated meal plan scheduling.",
-      "Integrated interactive dietary goal customization, macro split breakdown charts, and recipe search filtering across desktop and mobile devices.",
-      "Implemented client-side LocalStorage state synchronization for saving custom meal plans, favorite recipes, and user dietary profiles."
-    ],
-    architectureFlow: [
-      { step: "AI Planner Engine", description: "Algorithm evaluating caloric goals, macro splits, and allergen constraints to curate personalized menus." },
-      { step: "React SPA Frontend", description: "Responsive user interface with real-time recipe search, meal customization, and weekly scheduling." },
-      { step: "Nutritional Analytics", description: "Calculates precise protein, carbohydrate, and healthy fat splits with visual breakdown meters." },
-      { step: "State Persistence", description: "LocalStorage persistence saving custom dietary profiles, recipe bookmarks, and active meal plans." }
     ]
   }
 ];
@@ -444,10 +409,10 @@ export const educationList: EducationItem[] = [
 
 export const achievementsList = [
   {
-    number: "20,000+",
+    number: "39,000+",
     label: "Salesforce Trailhead Points",
-    badge: "Cloud & Apex Trailblazer",
-    description: "Earned extensive skill badges across Salesforce ecosystem, mastering CRM platform architecture, Apex OOP programming, process automation, and enterprise cloud data security."
+    badge: "104 Badges · Cloud & Apex Trailblazer",
+    description: "Earned 104 verified skill badges and 39,000+ Trailhead points across the Salesforce ecosystem, mastering CRM platform architecture, Apex OOP programming, process automation, and enterprise cloud data security."
   },
   {
     number: "150+",
@@ -473,46 +438,82 @@ export const certificationsList: CertificationItem[] = [
   {
     name: "NPTEL — Programming in Java",
     issuer: "IIT Kharagpur / Ministry of Education (NPTEL)",
-    badgeLabel: "Elite Certification • Core Java & OOP",
+    badgeLabel: "Elite Certification · Core Java & OOP",
     period: "12-Week Intensive National Accreditation",
     credentialId: "NPTEL24CS-JAVA-ELITE",
-    description: "Completed comprehensive 12-week national curriculum delivered by IIT Kharagpur faculty, focusing on core Java concepts, object-oriented design, multithreading concurrency, Java Collections framework, exception handling, and robust application development.",
-    skills: ["Java", "OOP Principles", "Collections Framework", "Multithreading", "Exception Handling", "File I/O"],
+    description: "Completed the 12-week national curriculum delivered by IIT Kharagpur faculty, focusing on core Java concepts, object-oriented design, multithreading concurrency, Java Collections framework, and exception handling.",
+    skills: ["Java", "OOP Principles", "Collections Framework", "Multithreading", "Exception Handling"],
     highlights: [
       "Earned official NPTEL accreditation through 12 weekly programming assignments and a proctored national final examination.",
-      "Mastered deep OOP paradigms: Abstract classes, Interfaces, Dynamic Polymorphism, and Encapsulation.",
-      "Implemented concurrent and multi-threaded architectures with synchronization locks and thread lifecycle management.",
-      "Comprehensive mastery of Java Generics, Collections (ArrayList, HashMap, TreeSet, LinkedList), and memory optimization."
+      "Mastered OOP paradigms, generics, Java Collections, and multi-threaded synchronization."
     ]
   },
   {
-    name: "AWS Skill Builder Badge — Introduction to Generative AI",
+    name: "AWS — Cloud Foundations",
     issuer: "Amazon Web Services (AWS)",
-    badgeLabel: "Cloud & Generative AI Accreditation",
+    badgeLabel: "Cloud Architecture & Core Infrastructure",
     period: "AWS Training & Certification",
-    credentialId: "AWS-SKILL-BUILDER-GENAI",
-    description: "Achieved official Amazon Web Services Skill Builder accreditation badge validating practical understanding of AWS Cloud infrastructure, Generative AI models, compute, storage, networking, and cloud security architecture.",
-    skills: ["AWS Cloud", "Generative AI", "EC2 Compute", "Amazon S3", "IAM Security", "Cloud Architecture"],
+    credentialId: "AWS-CLOUD-FOUNDATIONS",
+    description: "Validated foundational knowledge of AWS Cloud architecture, compute, object storage, networking, IAM security, and Well-Architected cloud principles.",
+    skills: ["AWS Cloud", "EC2 Compute", "Amazon S3", "IAM Security", "Cloud Architecture"],
     highlights: [
-      "Demonstrated proficiency in foundational Generative AI concepts, foundation models, and AWS cloud compute services.",
-      "Hands-on understanding of Amazon S3 object storage policies, lifecycle management, and relational database deployments.",
-      "Gained practical mastery over Identity and Access Management (IAM), role-based least-privilege security policies, and VPC routing.",
-      "Studied AWS Well-Architected Framework principles covering operational excellence, security, reliability, and cost optimization."
+      "Practical understanding of Amazon EC2, Amazon S3, VPC routing, and relational cloud deployments.",
+      "Mastered Identity and Access Management (IAM) least-privilege policies and AWS Well-Architected principles."
     ]
   },
+  {
+    name: "SAP — ABAP Cloud Certification",
+    issuer: "SAP",
+    badgeLabel: "Enterprise Cloud & ABAP Development",
+    period: "SAP Cloud Certification",
+    credentialId: "SAP-ABAP-CLOUD",
+    description: "Completed SAP ABAP Cloud certification covering cloud-ready enterprise application development, clean core extensibility, ABAP RESTful Application Programming Model (RAP), and modular business logic.",
+    skills: ["SAP ABAP Cloud", "Clean Core", "Enterprise Systems", "Cloud Extensibility", "CDS Views"],
+    highlights: [
+      "Built cloud-compliant ABAP business objects and data modeling layers using Core Data Services (CDS).",
+      "Applied modern enterprise cloud extensibility standards for scalable ERP workflows."
+    ]
+  },
+  {
+    name: "Salesforce — Platform Developer Certification",
+    issuer: "Salesforce",
+    badgeLabel: "Apex, Lightning Web Components & CRM",
+    period: "Salesforce Developer Credential · 39,000+ Trailhead Points · 104 Badges",
+    credentialId: "SF-PLATFORM-DEV",
+    description: "Earned Salesforce Platform Developer certification alongside 39,000+ Trailhead points and 104 badges, demonstrating expertise in Apex programming, SOQL queries, triggers, and custom cloud applications.",
+    skills: ["Salesforce Platform", "Apex", "SOQL", "Lightning Web Components", "CRM Automation"],
+    highlights: [
+      "Achieved 39,000+ Trailhead points and 104 badges across cloud administration, security, and Apex development.",
+      "Designed custom data models, governor-limit-safe triggers, and declarative/programmatic automation."
+    ]
+  },
+  {
+    name: "Prompt Engineering",
+    issuer: "AI Engineering Certification",
+    badgeLabel: "LLM Systems & Structured Prompt Design",
+    period: "Generative AI Credential",
+    credentialId: "CERT-PROMPT-ENG",
+    description: "Completed specialized training in Prompt Engineering, covering structured reasoning, few-shot and chain-of-thought prompting, context grounding, and reliable AI application workflows.",
+    skills: ["Prompt Engineering", "Generative AI", "LLM Workflows", "Structured Outputs", "Context Design"],
+    highlights: [
+      "Engineered deterministic prompt templates for developer tooling, API documentation queries, and automated code synthesis.",
+      "Applied evaluation guardrails and iterative refinement to improve model accuracy and reliability."
+    ]
+  }
+];
+
+export const symposiaList: CertificationItem[] = [
   {
     name: "Geeks for Geeks Conference — Java",
     issuer: "GeeksforGeeks (GFG Tech Community)",
     badgeLabel: "Core Java & System Engineering",
     period: "National Technical Conference",
     credentialId: "GFG-TECH-CONF-JAVA",
-    description: "Attended and actively participated in the premier GeeksforGeeks National Technical Conference focused on Core Java engineering, engaging with senior industry engineers on distributed systems design, high-frequency algorithm optimization, modern microservices architecture, and clean code paradigms.",
+    description: "Participated in the GeeksforGeeks National Technical Conference focused on Core Java engineering, distributed systems design, algorithm optimization, and modern microservices architecture.",
     skills: ["Java", "System Design", "Data Structures & Algorithms", "Microservices", "REST Architecture"],
     highlights: [
-      "Participated in intensive technical sessions covering scalable Java backend design patterns, caching layers, and API gateway architectures.",
-      "Engaged in live algorithm problem-solving clinics and competitive programming strategies led by senior industry tech leads.",
-      "Explored best practices in modern full-stack development, code maintainability, and clean code principles.",
-      "Networked with software architects, gaining practical insights into enterprise production software delivery and interview excellence."
+      "Participated in technical sessions covering scalable Java backend design patterns, caching layers, and API gateway architectures.",
+      "Engaged in live algorithm problem-solving clinics led by senior industry engineers."
     ]
   },
   {
@@ -521,12 +522,11 @@ export const certificationsList: CertificationItem[] = [
     badgeLabel: "National Level IEEE Technical Symposium",
     period: "National Level Technical Event",
     credentialId: "IEEE-SRISHTI-2K24",
-    description: "Participated and presented in Srishti 2K24, a prestigious National Level Technical Symposium organized under IEEE, presenting technical concepts and demonstrating problem-solving capabilities.",
+    description: "Participated and presented in Srishti 2K24, a National Level Technical Symposium organized under IEEE, presenting technical concepts and demonstrating engineering problem-solving capabilities.",
     skills: ["Technical Presentation", "IEEE Engineering Standards", "Problem-Solving", "Innovation"],
     highlights: [
-      "Represented institution in paper presentations and competitive technical events at a national level.",
-      "Demonstrated deep understanding of modern software engineering methodologies and technical innovation.",
-      "Engaged with peer researchers and industry mentors across IEEE chapters."
+      "Represented institution in technical paper presentations and competitive engineering events at a national level.",
+      "Collaborated with peer researchers and industry mentors across IEEE chapters."
     ]
   }
 ];

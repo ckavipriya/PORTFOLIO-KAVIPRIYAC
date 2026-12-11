@@ -33,7 +33,7 @@ export const WelcomeModal: React.FC<WelcomeModalProps> = ({
     mouseY.set(y * 100);
   };
 
-  const spotlightBg = useMotionTemplate`radial-gradient(550px circle at ${smoothX}% ${smoothY}%, rgba(16, 185, 129, 0.15) 0%, rgba(14, 165, 233, 0.08) 35%, transparent 70%)`;
+  const spotlightBg = useMotionTemplate`radial-gradient(550px circle at ${smoothX}% ${smoothY}%, rgba(139, 92, 246, 0.18) 0%, rgba(59, 130, 246, 0.1) 35%, transparent 70%)`;
 
   return (
     <AnimatePresence>
@@ -47,7 +47,7 @@ export const WelcomeModal: React.FC<WelcomeModalProps> = ({
             transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } 
           }}
           onMouseMove={handleMouseMove}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#07090e] p-4 sm:p-6 overflow-hidden select-none"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#05050A] p-4 sm:p-6 overflow-hidden select-none"
         >
           {/* Subtle Ambient Particle Light Field */}
           <AmbientParticles count={48} />
@@ -61,10 +61,10 @@ export const WelcomeModal: React.FC<WelcomeModalProps> = ({
             }}
           />
 
-          {/* Deep ambient background rings with organic pulsing glow */}
-          <div className="absolute w-[600px] h-[600px] rounded-full border border-emerald-500/[0.04] pointer-events-none animate-pulse" style={{ animationDuration: '7s' }} />
-          <div className="absolute w-[860px] h-[860px] rounded-full border border-cyan-500/[0.03] pointer-events-none" />
-          <div className="absolute w-[1100px] h-[1100px] rounded-full border border-white/[0.02] pointer-events-none" />
+          {/* Deep ambient background rings */}
+          <div className="absolute w-[600px] h-[600px] rounded-full border border-violet-500/[0.06] pointer-events-none" />
+          <div className="absolute w-[860px] h-[860px] rounded-full border border-blue-500/[0.05] pointer-events-none" />
+          <div className="absolute w-[1100px] h-[1100px] rounded-full border border-white/[0.03] pointer-events-none" />
 
           {/* Centered Welcome Card with High-Tech Framing */}
           <motion.div
@@ -83,11 +83,11 @@ export const WelcomeModal: React.FC<WelcomeModalProps> = ({
             onMouseLeave={() => setIsHovered(false)}
             className="relative z-10 w-full max-w-xl rounded-3xl p-8 sm:p-12 text-center overflow-hidden group shadow-2xl"
             style={{
-              background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(9, 14, 26, 0.94) 100%)',
+              background: 'linear-gradient(135deg, rgba(16, 14, 34, 0.9) 0%, rgba(7, 7, 16, 0.95) 100%)',
               backdropFilter: 'blur(32px)',
               WebkitBackdropFilter: 'blur(32px)',
-              border: '1px solid rgba(255, 255, 255, 0.09)',
-              boxShadow: '0 0 90px -20px rgba(16, 185, 129, 0.25), 0 35px 70px -15px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.14)'
+              border: '1px solid rgba(167, 139, 250, 0.18)',
+              boxShadow: '0 0 90px -20px rgba(139, 92, 246, 0.35), 0 35px 70px -15px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.14)'
             }}
           >
             {/* Animated Laser Scanning Beam (sweeps down once on load) */}
@@ -95,28 +95,25 @@ export const WelcomeModal: React.FC<WelcomeModalProps> = ({
               initial={{ top: '-10%', opacity: 0 }}
               animate={{ top: '115%', opacity: [0, 0.7, 0.7, 0] }}
               transition={{ duration: 2.4, ease: "easeInOut", delay: 0.3 }}
-              className="absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent pointer-events-none z-20"
+              className="absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-violet-400 to-transparent pointer-events-none z-20"
               style={{
-                boxShadow: '0 0 18px rgba(52, 211, 153, 0.8), 0 0 35px rgba(16, 185, 129, 0.4)'
+                boxShadow: '0 0 18px rgba(139, 92, 246, 0.85), 0 0 35px rgba(59, 130, 246, 0.45)'
               }}
             />
 
             {/* Subtle Gradient Accent */}
-            <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-emerald-500/40 to-transparent pointer-events-none" />
+            <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-blue-500/50 to-transparent pointer-events-none" />
 
-            {/* Live Status Pill */}
+            {/* Unboxed Status Header */}
             <motion.div 
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.28, duration: 0.5 }}
-              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-mono tracking-wider uppercase text-emerald-300 mb-6 shadow-sm"
+              className="inline-flex items-center gap-2 text-[11px] font-mono tracking-wider uppercase text-blue-300 mb-6"
             >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
+              <Sparkles size={13} className="text-violet-400" />
               <span>
-                {isPageLoaded ? "Page Loaded (100%) • Workspace Ready" : "Initializing Page Assets"}
+                {isPageLoaded ? "Workspace Ready · Interactive Showcase" : "Initializing Page Assets"}
               </span>
             </motion.div>
 
@@ -127,7 +124,7 @@ export const WelcomeModal: React.FC<WelcomeModalProps> = ({
               transition={{ delay: 0.38, duration: 0.6 }}
               className="space-y-1"
             >
-              <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-light tracking-tight text-white font-sans leading-tight">
+              <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-light tracking-tight text-white font-display leading-tight">
                 Welcome to My Portfolio
               </h1>
             </motion.div>
@@ -137,7 +134,7 @@ export const WelcomeModal: React.FC<WelcomeModalProps> = ({
               initial={{ scaleX: 0, opacity: 0 }}
               animate={{ scaleX: 1, opacity: 1 }}
               transition={{ delay: 0.48, duration: 0.8 }}
-              className="w-24 h-[1.5px] bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent mx-auto my-5 rounded-full"
+              className="w-24 h-[2px] bg-gradient-to-r from-blue-500 to-violet-500 mx-auto my-5 rounded-full"
             />
 
             {/* Name & Academic / Professional Subtitle */}
@@ -147,18 +144,18 @@ export const WelcomeModal: React.FC<WelcomeModalProps> = ({
               transition={{ delay: 0.54, duration: 0.6 }}
               className="space-y-1.5 mb-8"
             >
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white font-sans">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white font-display">
                 Kavipriya Chakkaravarthi
               </h2>
-              <p className="text-xs sm:text-sm text-emerald-400/90 font-mono tracking-wide font-medium">
-                Software Developer | Full-Stack & Systems Engineering
+              <p className="text-xs sm:text-sm text-blue-300 font-mono tracking-wide font-medium">
+                Software Developer · Full-Stack & Systems Engineering
               </p>
-              <p className="text-[11.5px] text-slate-400 font-sans mt-1">
-                B.E. Computer & Communication Engineering • VSB Engineering College
+              <p className="text-[11.5px] text-slate-400 mt-1">
+                B.E. Computer &amp; Communication Engineering · VSB Engineering College
               </p>
             </motion.div>
 
-            {/* Primary CTA Button: "Launch Portfolio Experience →" */}
+            {/* Primary CTA Button */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -167,17 +164,14 @@ export const WelcomeModal: React.FC<WelcomeModalProps> = ({
             >
               <button
                 onClick={() => onStart()}
-                className="group relative inline-flex items-center justify-center gap-3 px-9 py-4 rounded-full font-semibold text-sm sm:text-base text-white cursor-pointer transition-all duration-300 w-full sm:w-auto shadow-xl hover:scale-[1.02] active:scale-[0.98]"
+                className="group relative inline-flex items-center justify-center gap-3 px-9 py-4 rounded-xl font-semibold text-sm sm:text-base text-white cursor-pointer transition-all duration-300 w-full sm:w-auto shadow-xl hover:scale-[1.02] active:scale-[0.98]"
                 style={{
-                  background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.95) 0%, rgba(5, 150, 105, 0.98) 100%)',
-                  boxShadow: '0 0 35px rgba(16, 185, 129, 0.45), 0 10px 24px -4px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.3)',
-                  border: '1px solid rgba(255, 255, 255, 0.25)'
+                  background: 'linear-gradient(135deg, #2563EB 0%, #6366F1 50%, #7C3AED 100%)',
+                  boxShadow: '0 0 35px rgba(99, 102, 241, 0.48), 0 10px 24px -4px rgba(0, 0, 0, 0.5)',
+                  border: '1px solid rgba(255, 255, 255, 0.2)'
                 }}
               >
-                {/* Glowing light sweep */}
-                <span className="absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />
-                
-                <span className="tracking-wide">Launch Portfolio Experience</span>
+                <span className="tracking-wide">Enter Portfolio Experience</span>
                 <ArrowRight 
                   size={18} 
                   className="transition-transform duration-300 group-hover:translate-x-1.5 text-white" 
@@ -188,19 +182,19 @@ export const WelcomeModal: React.FC<WelcomeModalProps> = ({
               <div className="flex items-center justify-center gap-3 pt-2">
                 <button
                   onClick={() => onStart('projects')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono text-slate-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-mono text-slate-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] transition-all cursor-pointer"
                 >
-                  <Zap size={13} className="text-amber-400" />
-                  <span>Projects ⚡</span>
+                  <Zap size={13} className="text-blue-400" />
+                  <span>Projects</span>
                 </button>
 
                 {onViewResume && (
                   <button
                     onClick={onViewResume}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono text-slate-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-mono text-slate-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] transition-all cursor-pointer"
                   >
-                    <FileText size={13} className="text-cyan-400" />
-                    <span>Resume 📄</span>
+                    <FileText size={13} className="text-violet-400" />
+                    <span>Resume</span>
                   </button>
                 )}
               </div>
@@ -213,7 +207,7 @@ export const WelcomeModal: React.FC<WelcomeModalProps> = ({
               transition={{ delay: 0.92, duration: 0.5 }}
               className="text-[11px] text-slate-500 font-mono mt-6"
             >
-              Live telemetry & source repositories available inside
+              Live telemetry &amp; source repositories available inside
             </motion.p>
           </motion.div>
         </motion.div>

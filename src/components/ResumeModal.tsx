@@ -32,7 +32,7 @@ TECHNICAL SKILLS:
 - Core Concepts: Object-Oriented Programming (OOP), Computer Networks
 - Frontend: React.js, HTML, CSS
 - Backend: Node.js, Express.js, REST APIs
-- Databases: SQL, MY SQL
+- Databases: SQL, MY SQL, MongoDB
 - Security & Auth: JWT
 - Tools: Git, GitHub, VS Code
 
@@ -108,22 +108,21 @@ ${softSkillsList.map(s => `• ${s.name}: ${s.summary}`).join('\n')}
         </div>
 
         {/* Resume Content Sheet */}
-        <div className="p-6 sm:p-10 overflow-y-auto font-sans text-[var(--ink)] space-y-8 print:p-0">
+        <div className="p-6 sm:p-10 overflow-y-auto font-sans text-[var(--ink)] space-y-8 resume-print-reset">
           {/* Header (Clean, ATS-Friendly Typographic Resume Header - No Image) */}
           <div className="border-b border-[var(--line)] pb-6">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
               <div>
-                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight font-sans text-[var(--ink)]">
+                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight font-display text-[var(--ink)]">
                   {personalInfo.name}
                 </h1>
-                <div className="text-xs sm:text-sm font-mono text-[var(--signal)] font-semibold uppercase tracking-wider mt-1">
+                <div className="text-xs sm:text-sm font-mono text-blue-500 dark:text-blue-400 font-semibold mt-1">
                   {personalInfo.title}
                 </div>
               </div>
 
               <div className="text-left sm:text-right shrink-0">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-mono font-semibold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span className="text-xs font-mono font-medium text-violet-600 dark:text-violet-300">
                   {personalInfo.status}
                 </span>
               </div>
@@ -180,7 +179,7 @@ ${softSkillsList.map(s => `• ${s.name}: ${s.summary}`).join('\n')}
               </div>
               <div className="p-3 rounded-lg bg-[var(--paper-3)] border border-[var(--line)]">
                 <span className="font-semibold text-xs text-[var(--slate)] uppercase font-mono block mb-1">Databases:</span>
-                <span className="font-medium">SQL, MY SQL</span>
+                <span className="font-medium">SQL, MY SQL, MongoDB</span>
               </div>
               <div className="p-3 rounded-lg bg-[var(--paper-3)] border border-[var(--line)]">
                 <span className="font-semibold text-xs text-[var(--slate)] uppercase font-mono block mb-1">Tools & Version Control:</span>
@@ -196,22 +195,22 @@ ${softSkillsList.map(s => `• ${s.name}: ${s.summary}`).join('\n')}
             </h2>
             <div className="space-y-4">
               {internships.map((job) => (
-                <div key={job.id} className="border-l-2 border-[var(--signal)] pl-4 py-1">
+                <div key={job.id} className="p-4 rounded-xl bg-[var(--paper-3)]/50 border border-[var(--line)]">
                   <div className="flex flex-wrap items-baseline justify-between gap-1">
                     <h3 className="text-base font-bold">{job.company}</h3>
-                    <span className="text-xs font-mono text-[var(--slate)] bg-[var(--paper-3)] px-2 py-0.5 rounded">
+                    <span className="text-xs font-mono text-[var(--slate)]">
                       {job.period}
                     </span>
                   </div>
-                  <div className="text-sm font-medium text-[var(--signal)] flex items-center gap-2">
+                  <div className="text-sm font-medium text-blue-500 dark:text-blue-400 flex items-center gap-2 mt-0.5">
                     <span>{job.role}</span>
                     {job.id === 'infosys' || job.location.toLowerCase().includes('online') ? (
-                      <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400">• Online Mode</span>
+                      <span className="text-xs font-mono text-[var(--slate)]">· Online Mode</span>
                     ) : (
-                      <span className="text-xs font-mono text-[var(--slate)]">• {job.location}</span>
+                      <span className="text-xs font-mono text-[var(--slate)]">· {job.location}</span>
                     )}
                   </div>
-                  <ul className="mt-2 space-y-1.5 text-sm text-[var(--slate)] list-disc pl-4">
+                  <ul className="mt-2.5 space-y-1.5 text-sm text-[var(--slate)] list-disc pl-4">
                     {job.points.map((pt, i) => (
                       <li key={i}>{pt}</li>
                     ))}
@@ -223,23 +222,19 @@ ${softSkillsList.map(s => `• ${s.name}: ${s.summary}`).join('\n')}
 
           {/* Projects */}
           <div>
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[var(--signal)] font-mono mb-3 flex items-center gap-2">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-blue-500 dark:text-blue-400 font-mono mb-3 flex items-center gap-2">
               <span>03.</span> Key Projects
             </h2>
             <div className="space-y-4">
               {projects.map((proj) => (
-                <div key={proj.id} className="border-l-2 border-[var(--line)] hover:border-[var(--signal)] transition-colors pl-4 py-1">
-                  <div className="flex flex-wrap items-baseline justify-between gap-1">
+                <div key={proj.id} className="p-4 rounded-xl bg-[var(--paper-3)]/50 border border-[var(--line)]">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="text-base font-bold">{proj.title}</h3>
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      {proj.techStack.map((tech) => (
-                        <span key={tech} className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[var(--signal-dim)] text-[var(--signal)] font-medium">
-                          {tech}
-                        </span>
-                      ))}
+                    <div className="text-xs font-mono text-[var(--slate)]">
+                      {proj.techStack.join(' · ')}
                     </div>
                   </div>
-                  <ul className="mt-2 space-y-1.5 text-sm text-[var(--slate)] list-disc pl-4">
+                  <ul className="mt-2.5 space-y-1.5 text-sm text-[var(--slate)] list-disc pl-4">
                     {proj.highlights.map((h, i) => (
                       <li key={i}>{h}</li>
                     ))}

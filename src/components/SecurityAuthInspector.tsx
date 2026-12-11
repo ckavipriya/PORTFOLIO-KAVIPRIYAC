@@ -45,21 +45,21 @@ export const SecurityAuthInspector: React.FC = () => {
       {/* Top Banner */}
       <div className="p-5 sm:p-6 bg-[var(--paper-3)] border-b border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--signal-dim)] text-[var(--signal)] text-xs font-mono font-bold mb-1.5">
+          <div className="inline-flex items-center gap-2 text-[var(--signal)] text-xs font-mono font-bold uppercase tracking-wider mb-1">
             <Key size={13} />
             <span>Security & Authentication Architecture</span>
           </div>
-          <h3 className="text-lg sm:text-xl font-bold font-sans text-[var(--ink)]">
+          <h3 className="text-lg sm:text-xl font-bold font-display text-[var(--ink)]">
             Stateless JWT & Role-Based Access Control (RBAC)
           </h3>
-          <p className="text-xs text-[var(--slate)] font-sans mt-0.5">
+          <p className="text-xs text-[var(--slate)] mt-0.5">
             Cryptographic token lifecycle, middleware claims validation, and permission matrices
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
+          <ShieldCheck size={14} className="text-blue-500 dark:text-blue-400" />
+          <span className="text-xs font-mono text-blue-500 dark:text-blue-400 font-semibold">
             HMAC-SHA256 Validated
           </span>
         </div>
@@ -108,7 +108,7 @@ export const SecurityAuthInspector: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Header Box */}
               <div className="p-4 rounded-2xl bg-[var(--paper-3)] border border-[var(--line)] space-y-2 font-mono text-xs">
-                <div className="flex items-center justify-between text-[11px] font-bold text-rose-500 uppercase pb-1 border-b border-[var(--line)]">
+                <div className="flex items-center justify-between text-[11px] font-bold text-blue-500 uppercase pb-1 border-b border-[var(--line)]">
                   <span>1. Header (Algorithm)</span>
                   <span className="text-[10px] text-[var(--slate)]">Base64Url</span>
                 </div>
@@ -119,13 +119,13 @@ export const SecurityAuthInspector: React.FC = () => {
 
               {/* Payload Box */}
               <div className="md:col-span-2 p-4 rounded-2xl bg-[var(--paper-3)] border border-[var(--line)] space-y-2 font-mono text-xs">
-                <div className="flex items-center justify-between text-[11px] font-bold text-indigo-500 uppercase pb-1 border-b border-[var(--line)]">
+                <div className="flex items-center justify-between text-[11px] font-bold text-violet-500 uppercase pb-1 border-b border-[var(--line)]">
                   <span>2. Payload (Claims & Roles)</span>
                   <button
                     onClick={() => handleCopy(JSON.stringify(sampleToken.payload, null, 2))}
                     className="inline-flex items-center gap-1 text-[10px] text-[var(--slate)] hover:text-[var(--signal)] cursor-pointer"
                   >
-                    {copied ? <Check size={11} className="text-emerald-500" /> : <Copy size={11} />}
+                    {copied ? <Check size={11} className="text-blue-400" /> : <Copy size={11} />}
                     <span>{copied ? 'Copied' : 'Copy'}</span>
                   </button>
                 </div>
@@ -135,14 +135,14 @@ export const SecurityAuthInspector: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
+            <div className="p-3.5 rounded-2xl bg-[var(--signal-dim)] border border-[var(--signal)]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
               <div className="flex items-center gap-2">
-                <ShieldCheck size={16} className="text-emerald-500 shrink-0" />
+                <ShieldCheck size={16} className="text-[var(--signal)] shrink-0" />
                 <span className="text-[var(--ink)]">
-                  Stateless verification via <strong className="text-emerald-600 dark:text-emerald-400">jsonwebtoken</strong> with RSA / HMAC key pair. Zero session storage required in database.
+                  Stateless verification via <strong className="text-[var(--signal)]">jsonwebtoken</strong> with RSA / HMAC key pair. Zero session storage required in database.
                 </span>
               </div>
-              <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold shrink-0">
+              <span className="text-[11px] text-[var(--signal)] font-bold shrink-0">
                 TTL: 24 Hours
               </span>
             </div>
@@ -163,27 +163,27 @@ export const SecurityAuthInspector: React.FC = () => {
               <tbody className="divide-y divide-[var(--line)] text-[var(--ink)]">
                 <tr>
                   <td className="py-2.5 px-3 font-semibold">GET /api/v1/wastezero/collections</td>
-                  <td className="py-2.5 px-3 text-center text-emerald-500 font-bold">✓ (Own Zone)</td>
-                  <td className="py-2.5 px-3 text-center text-emerald-500 font-bold">✓ (Assigned)</td>
-                  <td className="py-2.5 px-3 text-center text-emerald-500 font-bold">✓ (All Zones)</td>
+                  <td className="py-2.5 px-3 text-center text-blue-500 dark:text-blue-400 font-bold">✓ (Own Zone)</td>
+                  <td className="py-2.5 px-3 text-center text-blue-500 dark:text-blue-400 font-bold">✓ (Assigned)</td>
+                  <td className="py-2.5 px-3 text-center text-blue-500 dark:text-blue-400 font-bold">✓ (All Zones)</td>
                 </tr>
                 <tr>
                   <td className="py-2.5 px-3 font-semibold">POST /api/v1/wastezero/pickups</td>
-                  <td className="py-2.5 px-3 text-center text-emerald-500 font-bold">✓ Request Pickup</td>
+                  <td className="py-2.5 px-3 text-center text-blue-500 dark:text-blue-400 font-bold">✓ Request Pickup</td>
                   <td className="py-2.5 px-3 text-center text-rose-500">✗</td>
-                  <td className="py-2.5 px-3 text-center text-emerald-500 font-bold">✓ Override</td>
+                  <td className="py-2.5 px-3 text-center text-blue-500 dark:text-blue-400 font-bold">✓ Override</td>
                 </tr>
                 <tr>
                   <td className="py-2.5 px-3 font-semibold">PATCH /api/v1/wastezero/status</td>
                   <td className="py-2.5 px-3 text-center text-rose-500">✗</td>
-                  <td className="py-2.5 px-3 text-center text-emerald-500 font-bold">✓ Update Weigh-in</td>
-                  <td className="py-2.5 px-3 text-center text-emerald-500 font-bold">✓ Complete Edit</td>
+                  <td className="py-2.5 px-3 text-center text-blue-500 dark:text-blue-400 font-bold">✓ Update Weigh-in</td>
+                  <td className="py-2.5 px-3 text-center text-blue-500 dark:text-blue-400 font-bold">✓ Complete Edit</td>
                 </tr>
                 <tr>
                   <td className="py-2.5 px-3 font-semibold">GET /api/v1/analytics/throughput</td>
                   <td className="py-2.5 px-3 text-center text-rose-500">✗</td>
                   <td className="py-2.5 px-3 text-center text-rose-500">✗</td>
-                  <td className="py-2.5 px-3 text-center text-emerald-500 font-bold">✓ Full SLA Metrics</td>
+                  <td className="py-2.5 px-3 text-center text-blue-500 dark:text-blue-400 font-bold">✓ Full SLA Metrics</td>
                 </tr>
               </tbody>
             </table>

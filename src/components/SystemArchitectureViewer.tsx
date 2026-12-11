@@ -104,14 +104,14 @@ export const SystemArchitectureViewer: React.FC = () => {
       {/* Top Banner */}
       <div className="p-5 sm:p-6 bg-[var(--paper-3)] border-b border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--signal-dim)] text-[var(--signal)] text-xs font-mono font-bold mb-1.5">
+          <div className="inline-flex items-center gap-2 text-[var(--signal)] text-xs font-mono font-bold uppercase tracking-wider mb-1">
             <Layers size={13} />
             <span>Interactive Full-Stack Architecture Inspector</span>
           </div>
-          <h3 className="text-lg sm:text-xl font-bold font-sans text-[var(--ink)]">
+          <h3 className="text-lg sm:text-xl font-bold font-display text-[var(--ink)]">
             End-to-End Request Pipeline & Tier Distribution
           </h3>
-          <p className="text-xs text-[var(--slate)] font-sans mt-0.5">
+          <p className="text-xs text-[var(--slate)] mt-0.5">
             Trace how a request travels from client React UI to Node.js / Express and MySQL
           </p>
         </div>
@@ -119,13 +119,13 @@ export const SystemArchitectureViewer: React.FC = () => {
         <button
           onClick={runSimulation}
           disabled={isSimulating}
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer shadow-xs self-start sm:self-center ${
+          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer shadow-xs self-start sm:self-center ${
             isSimulating
-              ? 'bg-[var(--signal)] text-white opacity-80 cursor-wait'
-              : 'bg-[var(--signal)] hover:bg-[var(--signal-2)] text-white hover:scale-105 active:scale-95'
+              ? 'bg-gradient-to-r from-blue-600 to-violet-600 text-white opacity-80 cursor-wait'
+              : 'bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white'
           }`}
         >
-          <Zap size={14} className={isSimulating ? 'animate-bounce' : ''} />
+          <Zap size={14} className={isSimulating ? 'animate-spin' : ''} />
           <span>{isSimulating ? 'Simulating Pipeline Flow...' : 'Simulate Live Request Flow'}</span>
         </button>
       </div>
@@ -149,21 +149,20 @@ export const SystemArchitectureViewer: React.FC = () => {
                     : 'border-[var(--line)] bg-[var(--paper-3)]/60 hover:bg-[var(--paper-3)] hover:border-[var(--slate)]/40'
                 }`}
               >
-                {/* Visual active marker */}
                 {isSelected && (
-                  <div className="absolute top-0 left-0 right-0 h-1 bg-[var(--signal)]" />
+                  <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-violet-500" />
                 )}
 
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="text-[10px] font-mono text-[var(--slate)] uppercase font-semibold">
                     Tier 0{idx + 1}
                   </span>
-                  <span className="text-[10px] font-mono text-[var(--signal)] font-bold">
+                  <span className="text-[10px] font-mono text-[var(--signal)] font-bold tabular-nums">
                     {step.latency}
                   </span>
                 </div>
 
-                <div className="font-bold text-xs sm:text-sm text-[var(--ink)] font-sans truncate">
+                <div className="font-bold text-xs sm:text-sm text-[var(--ink)] font-display truncate">
                   {step.name}
                 </div>
 
@@ -180,20 +179,22 @@ export const SystemArchitectureViewer: React.FC = () => {
       <div className="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Spec Summary */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[var(--signal-dim)] text-[var(--signal)] border border-[var(--signal)]/30">
+          <div className="flex items-center gap-x-3 gap-y-1 flex-wrap text-xs font-mono">
+            <span className="font-bold text-[var(--signal)]">
               {active.tier}
             </span>
-            <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-[var(--paper-3)] text-[var(--ink)] border border-[var(--line)]">
+            <span className="text-[var(--slate)]" aria-hidden="true">·</span>
+            <span className="text-[var(--ink)] font-medium">
               {active.technology}
             </span>
-            <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
+            <span className="text-[var(--slate)]" aria-hidden="true">·</span>
+            <span className="text-blue-500 dark:text-blue-400 font-semibold inline-flex items-center gap-1 tabular-nums">
               <Activity size={13} />
               Avg SLA: {active.latency}
             </span>
           </div>
 
-          <p className="text-sm text-[var(--ink)] leading-relaxed font-sans">
+          <p className="text-sm text-[var(--ink)] leading-relaxed">
             {active.role}
           </p>
 
@@ -219,7 +220,7 @@ export const SystemArchitectureViewer: React.FC = () => {
               <Cpu size={13} className="text-[var(--signal)]" />
               <span>Layer Telemetry Spec</span>
             </span>
-            <span className="text-[10px] text-emerald-500 font-semibold">ONLINE</span>
+            <span className="text-[10px] text-blue-500 dark:text-blue-400 font-semibold">VERIFIED</span>
           </div>
 
           <div className="space-y-2 text-[11.5px]">
@@ -237,7 +238,7 @@ export const SystemArchitectureViewer: React.FC = () => {
             </div>
             <div className="flex justify-between py-1">
               <span className="text-[var(--slate)]">Reliability Tier</span>
-              <span className="font-bold text-emerald-600 dark:text-emerald-400">99.9% High Availability</span>
+              <span className="font-bold text-blue-500 dark:text-blue-400">99.9% High Availability</span>
             </div>
           </div>
         </div>
