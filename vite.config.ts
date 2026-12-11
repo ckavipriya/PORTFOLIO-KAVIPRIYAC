@@ -1,3 +1,4 @@
+
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
@@ -12,7 +13,8 @@ export default defineConfig(() => {
     },
 
     preview: {
-      allowedHosts: ['portfolio-kavipriyac-6.onrender.com']
+      host: '0.0.0.0',
+      allowedHosts: ['portfolio-kavipriyac-7.onrender.com']
     },
 
     resolve: {
